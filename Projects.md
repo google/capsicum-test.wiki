@@ -4,10 +4,16 @@ This is a list of possible Capsicum-related development projects; where possible
      - For example, if `CAPSICUM_DEBUG=1` in the environment then generate a log and/or signal on rights check failure.
 
  - Examine `ioctl()` operations that have direct analogues with other system calls, and make sure rights needed are in sync:
+     - `
      - `FIOCLEX/FIONCLEX` == `fcntl(fd, F_SETFD, FD_CLOEXEC)`
      - `FIONBIO` == `fcntl(fd, F_SETFL, O_NONBLOCK)`
-     - `FIOQSIZE =?= fstat
-     - `FIOASYNC`, `FS_IOC_FIEMAP`, `FIGETBSZ` ? 
+     - `FIOQSIZE` == `CAP_FSTAT` ?
+     - `FIOASYNC` == just CAP_IOCTL + ioctl-cmd
+     - `FS_IOC_FIEMAP` == `CAP_FSTAT|CAP_FSTATFS` ?
+     - `FIGETBSZ` == `CAP_FSTATFS` ? 
+     - `FIFREEZE` / `FITHAW` == `CAP_FSCK|CAP_FSTATFS` ?
+     - `FICLONE[RANGE]` == src: `CAP_READ|CAP_SEEK|CAP_FSTAT`, dst: `CAP_WRITE|CAP_SEEK|CAP_FSTAT` ?
+     - `FIDEDUPRANGE` == src: `CAP_READ|CAP_SEEK|CAP_FSTAT`, dst: `CAP_WRITE|CAP_SEEK|CAP_FSTAT` ?
 
  - [Linux] Get Capsicum changes for Chromium working [CC:2015-11-02]
 
