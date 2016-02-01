@@ -4,7 +4,6 @@ This is a list of possible Capsicum-related development projects; where possible
      - For example, if `CAPSICUM_DEBUG=1` in the environment then generate a log and/or signal on rights check failure.
 
  - Examine `ioctl()` operations that have direct analogues with other system calls, and make sure rights needed are in sync:
-     - `
      - `FIOCLEX/FIONCLEX` == `fcntl(fd, F_SETFD, FD_CLOEXEC)`
      - `FIONBIO` == `fcntl(fd, F_SETFL, O_NONBLOCK)`
      - `FIOQSIZE` == `CAP_FSTAT` ?
