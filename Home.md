@@ -2,4 +2,4 @@ This Wiki holds information about the capsicum-test project in particular, but a
 
 Wiki pages of interest:
 
- - [Projects](../Projects) holds a list of ideas for possible extension/development of Capsicum.
+ - [Projects](Projects) holds a list of ideas for possible extension/development of Capsicum.
