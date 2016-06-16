@@ -1,5 +1,14 @@
 This is a list of possible Capsicum-related development projects; where possible, there's an indication of where/when the idea came up (CC=conference call, ML=mailing list).
 
+ - Create a portable libcapsicum, to provide a standard API but with  functionality stubbed out when the underlying platform doesn't support it; this allows application code to get the best that the platform has to offer without portability concerns.
+
+   - On FreeBSD, capability mode and file capabilities would be effective.
+   - On vanilla Linux, most of capability mode could be implemented as a seccomp-bpf filter, but capabilities would be stubbed out.
+   - On Capsicum-patched Linux, capability mode and file capabilities would work.
+   - On OS X, capability mode might be implementable using OS X sandbox features.
+
+ - Create library/wrapper function for iterating over a list of files, invoking a sub-process on a file descriptor for each. [ML:2016-04-29]
+
  - Add debugging option to make it easier to find rights mismatches [CC:2015-07-20]
      - For example, if `CAPSICUM_DEBUG=1` in the environment then generate a log and/or signal on rights check failure.
 
