@@ -1,6 +1,8 @@
 This is a list of possible Capsicum-related development projects; where possible, there's an indication of where/when the idea came up (CC=conference call, ML=mailing list).
 
- - Create a portable libcapsicum, to provide a standard API but with  functionality stubbed out when the underlying platform doesn't support it; this allows application code to get the best that the platform has to offer without portability concerns.
+ - Go language bindings [CC:2016-07-08]
+
+ - Create a portable libcapsicum, to provide a standard API but with  functionality stubbed out when the underlying platform doesn't support it; this allows application code to get the best that the platform has to offer without portability concerns. [CC:2016-04-29]
 
    - On FreeBSD, capability mode and file capabilities would be effective.
    - On vanilla Linux, most of capability mode could be implemented as a seccomp-bpf filter, but capabilities would be stubbed out.
